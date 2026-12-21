@@ -5,6 +5,7 @@ import SearchModal from '@/components/SearchModal';
 import CartDrawer from '@/components/CartDrawer';
 import WhatsAppFloating from '@/components/WhatsAppFloating';
 import MobileBottomBar from '@/components/MobileBottomBar';
+import LivePhoneSync from '@/components/LivePhoneSync';
 
 export default function AppClientOverlay() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -17,6 +18,7 @@ export default function AppClientOverlay() {
 
   return (
     <>
+      <LivePhoneSync />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <CartDrawer />
       <WhatsAppFloating />

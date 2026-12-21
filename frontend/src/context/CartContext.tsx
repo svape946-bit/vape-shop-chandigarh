@@ -119,7 +119,11 @@ ${itemsList}
 Please confirm stock and dispatch rider!`;
 
     const encoded = encodeURIComponent(message);
-    window.open(`https://wa.me/${STORE_INFO.whatsapp}?text=${encoded}`, '_blank');
+    const liveNumber =
+      (typeof window !== 'undefined' &&
+        (window as unknown as { __LIVE_WHATSAPP_NUMBER__?: string }).__LIVE_WHATSAPP_NUMBER__) ||
+      STORE_INFO.whatsapp;
+    window.open(`https://wa.me/${liveNumber}?text=${encoded}`, '_blank');
   };
 
   return (

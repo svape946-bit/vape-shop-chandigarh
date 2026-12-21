@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import SeoStructuredData from '@/components/SeoStructuredData';
 import AppClientOverlay from '@/components/AppClientOverlay';
@@ -146,6 +147,11 @@ export default function RootLayout({
           {children}
           <AppClientOverlay />
         </CartProvider>
+        <Script
+          src="https://analog-mediumvioletred-starling-21.hostingersite.com/embed.js"
+          data-site="vape-shop-chandigarh"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

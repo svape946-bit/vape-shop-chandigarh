@@ -31,7 +31,11 @@ export default function ProductActionButtons({ product }: Props) {
     const message = encodeURIComponent(
       `Hello Vape Shop Chandigarh!\n\nI want to order:\n*Product:* ${product.name}\n*Quantity:* ${quantity}\n*Total Price:* ₹${total}\n\n*Delivery Address:* [Please enter your Chandigarh / Mohali / Panchkula Sector]\n*Payment Mode:* Cash on Delivery / UPI\n\nPlease dispatch express delivery.`
     );
-    return `https://wa.me/${STORE_INFO.whatsapp}?text=${message}`;
+    const liveNumber =
+      (typeof window !== 'undefined' &&
+        (window as unknown as { __LIVE_WHATSAPP_NUMBER__?: string }).__LIVE_WHATSAPP_NUMBER__) ||
+      STORE_INFO.whatsapp;
+    return `https://wa.me/${liveNumber}?text=${message}`;
   };
 
   return (
